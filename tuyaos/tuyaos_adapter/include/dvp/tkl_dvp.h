@@ -46,6 +46,16 @@ OPERATE_RET tkl_dvp_start(void);
  */
 OPERATE_RET tkl_dvp_stop(void);
 
+/**
+ * @brief Schedule next encoded frame as IDR without resetting the DVP pipeline.
+ */
+void tkl_dvp_schedule_keyframe(void);
+
+/**
+ * @brief Force the DVP/H264 pipeline to reset and regenerate IDR.
+ */
+void tkl_dvp_request_keyframe(void);
+
 #ifdef __cplusplus
 }
 #endif /* __cplusplus */

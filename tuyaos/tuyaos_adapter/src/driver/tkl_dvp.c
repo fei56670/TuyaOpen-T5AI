@@ -132,6 +132,26 @@ DVP_MODULE_MANAGE_T g_dvp_module_manage =
     .output_enable = false,
 };
 
+static void __tkl_dvp_reset(DVP_MODULE_MANAGE_T *dvp_mgmt);
+
+void tkl_dvp_schedule_keyframe(void)
+{
+    if (g_dvp_module_manage.drv_stat != DVP_DRV_TURN_ON) {
+        return;
+    }
+
+    g_dvp_module_manage.encoder_manage.sequence = 0;
+}
+
+void tkl_dvp_request_keyframe(void)
+{
+    if (g_dvp_module_manage.drv_stat != DVP_DRV_TURN_ON) {
+        return;
+    }
+
+    __tkl_dvp_reset(&g_dvp_module_manage);
+}
+
 static OPERATE_RET __ty_output_mode_to_bk_work_mode(TUYA_CAMERA_OUTPUT_MODE output_mode, yuv_mode_t *bk_work_mode)
 {
     switch (output_mode)
